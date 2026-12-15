@@ -1,0 +1,28 @@
+HNZ Rental PS — host HEN PS4 (tampilan HNZ, mesin open-source)
+
+Mesin exploit: afterglow-web oleh well0nez/m0zz
+  https://github.com/well0nez/afterglow-web
+  afterglow.js dan patchset: GNU Affero General Public License v3.0 atau
+  lebih baru — lihat file LICENSE.
+  jb.js, ps4_offsets.js, dan kerangka halaman: raw13g, lisensi MIT —
+  lihat file LICENSE-raw13g.
+  core.js, mem.js, int64.js: turunan primitif slopkit (jordyidk) lewat host
+  raw13g, tanpa lisensi sendiri; asal-usulnya di TECHNICAL.md upstream.
+
+Payload:
+  GoldHEN oleh SiSTRo (termasuk dengan izin penulisnya, menurut README
+  upstream).
+  ps4-hen (hen.bin) versi patched dari upstream afterglow-web.
+
+Kredit lain dari README upstream: aminegold0 (silverps4hen), John
+(janisslsm), Shiroe Galleu, al-azif, Big_Wadger, Pharaoh2k, TheFlow,
+ChendoChap, abc, AlAzif, LightningMods, @egycnq.
+
+Yang diubah untuk HNZ hanya index.html (tampilan/label bahasa Indonesia),
+style.css, cache.appcache, logo.jpg, _headers, dan file kredit ini.
+File logika exploit (launch.js, jb.html, jb.js, core.js, mem.js, int64.js,
+ps4_offsets.js, afterglow.js), payload (hen.bin, goldhen.bin), dan semua
+patchset-*.bin byte-identik dengan upstream.
+
+Firmware yang didukung mesin: 12.00, 12.02, 12.50, 12.52, 13.00, 13.02,
+13.04, 13.50, 13.52, 14.00, 14.02. Di luar daftar itu jangan dipakai.

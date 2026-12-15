@@ -1,0 +1,12 @@
+# Header untuk Cloudflare Pages.
+# cache.appcache wajib text/cache-manifest supaya cache offline PS4 terisi.
+# File kode/payload no-cache + must-revalidate (sesuai serve.sh upstream):
+# file boleh disimpan browser, tapi wajib divalidasi ulang sebelum dipakai,
+# jadi modul/payload hasil perbaikan selalu sampai. Logo boleh dicache lama.
+/cache.appcache
+  Content-Type: text/cache-manifest
+  Cache-Control: no-cache, must-revalidate
+/logo.jpg
+  Cache-Control: public, max-age=604800
+/*
+  Cache-Control: no-cache, must-revalidate

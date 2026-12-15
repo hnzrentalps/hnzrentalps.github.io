@@ -1,0 +1,58 @@
+<!doctype html>
+<html class="landing" lang="id" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>HNZ Rental PS — PS4 HEN</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Setiap proses HEN harus mulai dari halaman ini. Penjaga referrer di
+         jb.js hanya mengaktifkan rantai exploit bila halaman jalan dicapai
+         dari sini, supaya browser yang memulihkan sesi terakhir tidak
+         menjalankannya sendiri tanpa ada yang menonton.
+         Struktur form (id "pick", radio name="payload", checkbox id "auto",
+         id "count", id "cache") adalah kontrak launch.js upstream dan
+         tidak boleh diubah. -->
+    <div class="panel">
+      <div class="fw">PS4 HEN &bull; FIRMWARE 12.00 &ndash; 14.02</div>
+      <h1>Mode Rental &mdash; Satu Tombol</h1>
+      <p class="lede">Proses mulai otomatis sesudah hitung mundur, atau tekan tombol emas untuk langsung mulai. Tunggu notifikasi GoldHEN berhasil, lalu mulai main. Jangan tekan apa-apa selama proses berjalan.</p>
+
+      <form class="pick" id="pick">
+        <!-- Perilaku bawaan persis upstream, hanya tampilan yang diubah:
+             GoldHEN tercentang bawaan, ps4-hen tetap bisa dipilih, dan
+             autostart tercentang bawaan (proses mulai sendiri sesudah
+             hitung mundur launch.js; hilangkan centang untuk menahan). -->
+        <label class="opt">
+          <input type="radio" name="payload" value="hen" />
+          <span>ps4-hen</span>
+        </label>
+        <label class="opt">
+          <input type="radio" name="payload" value="goldhen" checked />
+          <span>GoldHEN</span>
+        </label>
+        <label class="opt opt-auto">
+          <input type="checkbox" id="auto" checked />
+          <span>Mulai otomatis (autostart)</span>
+        </label>
+
+        <button class="btn" type="submit" autofocus>&#9654; AKTIFKAN GOLDHEN</button>
+        <p class="count" id="count"></p>
+        <p class="count" id="cache" aria-live="polite"></p>
+      </form>
+
+      <div class="steps">
+        <div class="step"><b>Gagal?</b><br>Tutup browser, buka lagi halaman ini, ulangi sekali.</div>
+        <div class="step"><b>Freeze / macet?</b><br>Tunggu 1&ndash;2 menit. Kalau tetap macet, restart PS4 lalu ulangi. Jangan cabut listrik.</div>
+        <div class="step"><b>Pertama kali?</b><br>Online sekali saja untuk menyimpan cache, tunggu sampai selesai, lalu bookmark halaman ini.</div>
+      </div>
+
+      <div class="warn">PENTING: JANGAN UPDATE FIRMWARE &bull; JANGAN KONEK INTERNET SETELAH CACHE TERSIMPAN</div>
+    </div>
+
+    <p class="byline">HNZ Rental PS &bull; Play More &bull; Pay Less &bull; Have Fun<br />
+    Mesin exploit: <a href="https://github.com/well0nez/afterglow-web">afterglow-web</a> oleh well0nez/m0zz &bull; GoldHEN oleh SiSTRo &bull; host raw13g (MIT)</p>
+    <script src="launch.js"></script>
+  </body>
+</html>
