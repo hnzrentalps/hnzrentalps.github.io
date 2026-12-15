@@ -1,8 +1,9 @@
 CACHE MANIFEST
-# HNZ Rental PS host v1 -- format mengikuti make-manifest.sh upstream;
-# hash isi tiap file membuat manifest berubah bila file berubah,
-# sehingga PS4 mengambil versi baru. Buat ulang sesudah mengubah file.
-# 2026-12-15T01:27:58Z
+# HNZ Rental PS host v2 -- gaya 1 layar proses (logo + garis loading emas
+# + layar berhasil centang hijau), dipilih Harry 15 Des 2026.
+# Format mengikuti make-manifest.sh upstream; manifest berubah =
+# PS4 mengambil versi baru. Buat ulang sesudah mengubah file.
+# 2026-12-15T02:38:00Z
 
 index.html #cc339640bec223c2fd1d4c0deb9b6f3f
 jb.html #208794fbe6916a74ea8952b0f47ec55b
