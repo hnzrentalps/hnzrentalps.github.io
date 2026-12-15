@@ -4,158 +4,130 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>HNZ Rental PS — PS4 HEN</title>
-    <!-- HNZ Rental PS appearance (style 1, chosen by Harry 15 Dec 2026):
-         big logo + gold loading bar + green-check success screen.
-         Appearance only: ids #ramBox, #msg, #state, #out and the body
-         classes .log/.done/.fail are the jb.js contract and are kept.
-         Engine files are untouched. Credit: afterglow-web by
-         well0nez/m0zz, GoldHEN by SiSTRo. -->
+    <!-- HNZ silhouette animation chosen by Harry 15 Dec 2026:
+         4 silhouette poses crossfade while advancing to the finish
+         flag; final pose back view RONALDO 7; SIUUUUUU only when
+         GoldHEN reports done. Appearance only; ids #ramBox #msg
+         #state #out + body classes kept for jb.js. Engine untouched.
+         Credit: afterglow-web well0nez/m0zz, GoldHEN SiSTRo. -->
     <style>
-      :root {
-        --bg: #03060e;
-        --panel: #061226;
-        --sunk: #08142a;
-        --line: #0a78be;
-        --fg: #dce6f5;
-        --bright: #ffffff;
-        --dim: #8ca0b9;
-        --faint: #5a6c82;
-        --ok: #4ade80;
-        --bad: #f08a7f;
-        --warn: #f5b000;
-        --sans: "Segoe UI", system-ui, sans-serif;
-        --mono: Consolas, "DejaVu Sans Mono", monospace;
-      }
-      * { box-sizing: border-box; }
-      html, body {
-        margin: 0; padding: 0; min-height: 100%;
-        background: var(--bg); color: var(--fg);
-        font: 15px/1.45 var(--sans); text-align: center;
-      }
-      #brand { padding: 18px 10px 0; }
-      #brand img { width: 62%; max-width: 880px; }
-      #ramBox {
-        overflow: hidden; padding: 2px 10px;
-        color: var(--faint); font: 10px/1.4 var(--mono);
-        text-overflow: ellipsis; white-space: nowrap;
-      }
-      #hnzTitle {
-        margin: 10px 0 4px; color: var(--warn);
-        font-size: 40px; font-weight: 800;
-      }
-      #hnzSub { margin: 0 0 18px; color: var(--fg); font-size: 19px; }
-      /* Gold loading bar (indeterminate: the engine reports no percent) */
-      #bar {
-        width: 72%; max-width: 980px; height: 26px; margin: 0 auto;
-        border: 2px solid #00bfff; border-radius: 14px;
-        background: #0a1630; overflow: hidden;
-      }
-      #barFill {
-        height: 100%; width: 40%; border-radius: 12px;
-        background: #f5b000;
-        animation: hnzLoad 1.6s ease-in-out infinite alternate;
-      }
-      @keyframes hnzLoad {
-        from { margin-left: 0; width: 35%; }
-        to { margin-left: 60%; width: 40%; }
-      }
-      #spin { display: none; }
-      #msg {
-        position: fixed; top: 50%; left: 0; right: 0;
-        transform: translateY(-50%); display: none;
-        text-align: center; font-size: 26px; font-weight: 700;
-      }
-      #state { display: none; }
-      #out { display: none; }
-      body.done #bar, body.fail #bar { display: none; }
-      body.fail #msg { display: block; color: var(--bad); }
-      body.done #msg { display: block; color: var(--ok); letter-spacing: 2px; }
-      /* Log mode: small log panel pinned at the bottom */
-      body.log #wrap {
-        position: fixed; left: 6%; right: 6%; bottom: 34px;
-      }
-      body.log #out {
-        display: block; height: 21vh; overflow-y: auto;
-        padding: 8px 14px; text-align: left;
-        border: 1px solid var(--line); border-radius: 10px;
-        background: var(--sunk);
-        font: 12px/1.45 var(--mono); white-space: pre-wrap;
-      }
-      .notice {
-        margin: 1em 0; padding: 0.7em 1em;
-        border: 2px solid #e66; background: #2a1414; color: #f99;
-        font: 700 20px/1.4 var(--sans);
-      }
-      .byline {
-        position: fixed; bottom: 8px; left: 0; right: 0; margin: 0;
-        color: var(--faint); font: 11px/1 var(--mono); letter-spacing: 0.06em;
-      }
-      .ok { color: var(--ok); }
-      .bad { color: var(--bad); }
-      .warn { color: var(--warn); }
-      code { color: #9fb3d0; }
-      /* Success screen */
-      #sukses {
-        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-        background: #030a08; display: none; padding-top: 4vh;
-      }
-      #sukses img { width: 46%; max-width: 640px; }
-      #centang {
-        width: 92px; height: 92px; margin: 26px auto 10px;
-        border-radius: 50%; background: #16a34a;
-        border: 3px solid #4ade80; color: #fff;
-        font-size: 58px; line-height: 92px; font-weight: 800;
-        animation: hnzPop 0.45s ease-out;
-      }
-      @keyframes hnzPop {
-        from { transform: scale(0.3); opacity: 0; }
-        to { transform: scale(1); opacity: 1; }
-      }
-      #sukses h1 { margin: 8px 0; color: var(--ok); font-size: 46px; }
-      #sukses p { margin: 0; color: #fff; font-size: 26px; font-weight: 700; }
+      * { box-sizing:border-box; }
+      html,body { margin:0; padding:0; height:100%; overflow:hidden;
+        background:#040818; color:#dce6f5; text-align:center;
+        font:15px/1.45 "Segoe UI",system-ui,sans-serif; }
+      #logo { position:fixed; top:-9%; left:50%; width:90%; max-width:1500px;
+        transform:translateX(-50%); }
+      #pitch { position:fixed; left:0; right:0; bottom:0; height:36%;
+        background:#040818; border-top:2px solid rgba(0,191,255,.55); }
+      #ramBox { position:fixed; top:6px; left:0; right:0; overflow:hidden;
+        white-space:nowrap; color:rgba(220,230,245,.55);
+        font:10px/1.4 Consolas,monospace; }
+      .pose { position:fixed; bottom:9%; height:34%; opacity:0;
+        filter:drop-shadow(0 0 14px rgba(245,176,0,.85)); }
+      #flag { position:fixed; right:6%; bottom:9%; width:74px; height:150px; }
+      #flagPole { position:absolute; left:0; bottom:0; width:4px; height:150px; background:#fff; }
+      #flagCloth { position:absolute; left:4px; top:2px; width:66px; height:42px;
+        background:repeating-conic-gradient(#fff 0% 25%, #111 0% 50%) 0 0/22px 21px;
+        border:1px solid #888; }
+      #siuu { position:fixed; left:0; right:22%; bottom:16%; display:none;
+        color:#f5b000; font-size:84px; font-weight:900; letter-spacing:2px;
+        text-shadow:0 3px 0 #000,0 0 26px rgba(245,176,0,.8); }
+      #bar { position:fixed; left:19%; right:19%; bottom:5.5%; height:16px;
+        border:2px solid #00bfff; border-radius:9px; overflow:hidden;
+        background:rgba(10,22,48,.85); }
+      #barFill { height:100%; width:0; background:#f5b000; }
+      #hnzSub { position:fixed; left:0; right:0; bottom:2%; margin:0;
+        color:#fff; font-size:19px; font-weight:700; text-shadow:0 2px 8px #000; }
+      #spin,#state { display:none; }
+      #msg { position:fixed; top:50%; left:0; right:0; display:none;
+        transform:translateY(-50%); font-size:26px; font-weight:700;
+        text-shadow:0 2px 8px #000; z-index:5; }
+      body.fail #msg { display:block; color:#f08a7f; }
+      body.done #msg { display:block; color:#4ade80; letter-spacing:2px; }
+      #out { display:none; }
+      body.log #wrap { position:fixed; left:2%; bottom:11%; width:27%; z-index:4; }
+      body.log #out { display:block; height:16vh; overflow-y:auto;
+        padding:6px 10px; text-align:left; white-space:pre-wrap;
+        border:1px solid rgba(0,191,255,.5); border-radius:8px;
+        background:rgba(4,10,24,.72); font:11px/1.45 Consolas,monospace; }
+      .notice { margin:1em 0; padding:.7em 1em; border:2px solid #e66;
+        background:#2a1414; color:#f99; font:700 20px/1.4 "Segoe UI",sans-serif; }
+      .byline { position:fixed; bottom:8px; right:12px; margin:0;
+        color:rgba(220,230,245,.55); font:11px/1 Consolas,monospace; }
+      .ok{color:#4ade80}.bad{color:#f08a7f}.warn{color:#f5b000}
     </style>
   </head>
   <body>
-    <div id="brand"><img src="logo.jpg" alt="HNZ Rental PS" /></div>
+    <img id="logo" src="logo.jpg" alt="HNZ Rental PS" />
+    <div id="pitch"></div>
     <div id="ramBox">RAM: checking...</div>
-    <div id="hnzTitle">Mengaktifkan GoldHEN...</div>
-    <p id="hnzSub">Tunggu sebentar, jangan tekan apa-apa.</p>
+    <img class="pose" id="pose1" src="pose1.png" alt="" />
+    <img class="pose" id="pose2" src="pose2.png" alt="" />
+    <img class="pose" id="pose3" src="pose3.png" alt="" />
+    <img class="pose" id="pose4" src="pose4.png" alt="" />
+    <div id="flag"><div id="flagPole"></div><div id="flagCloth"></div></div>
+    <div id="siuu">SIUUUUUU..!</div>
     <div id="bar"><div id="barFill"></div></div>
+    <p id="hnzSub">Mengaktifkan GoldHEN... tunggu, jangan tekan apa-apa.</p>
     <div id="spin"></div>
     <div id="msg">Restart your console</div>
-    <div id="wrap">
-      <div id="state"></div>
-      <div id="out"></div>
-    </div>
-    <div id="sukses">
-      <img src="logo.jpg" alt="HNZ Rental PS" />
-      <div id="centang">&#10003;</div>
-      <h1>GoldHEN Berhasil!</h1>
-      <p>Tekan tombol PS untuk keluar, lalu mulai main.</p>
-    </div>
-    <p class="byline">Mesin exploit: afterglow-web oleh well0nez/m0zz &bull; GoldHEN oleh SiSTRo</p>
+    <div id="wrap"><div id="state"></div><div id="out"></div></div>
+    <p class="byline">afterglow-web well0nez/m0zz &bull; GoldHEN SiSTRo</p>
     <script>
-      /* Appearance only: watch the log jb.js already writes; when it
-         reports done, swap the loading screen for the success screen. */
+      /* Appearance only. 4 silhouette poses crossfade while advancing;
+         progress is a time estimate capped at 95% until jb.js log
+         reports done, then finish pose + SIUUUUUU. */
       (function () {
+        var starts = [14, 33, 52, 71];
+        var poses = [], i;
+        for (i = 1; i <= 4; i++) poses.push(document.getElementById("pose" + i));
+        var barFill = document.getElementById("barFill");
+        var sub = document.getElementById("hnzSub");
+        var siuu = document.getElementById("siuu");
+        var t0 = Date.now(), finished = false;
+        function show(idx, left, op) {
+          poses[idx].style.left = left + "%";
+          poses[idx].style.opacity = op;
+        }
+        function hideAll() { for (var j = 0; j < 4; j++) show(j, starts[j], 0); }
+        function frame() {
+          if (finished) return;
+          var t = (Date.now() - t0) / 1000;
+          var seg = Math.min(3, Math.floor(t / 4));
+          var p = Math.min(1, (t - seg * 4) / 4);
+          hideAll();
+          if (p < 0.8) {
+            show(seg, starts[seg] + (p / 0.8) * 14, 1);
+          } else if (seg < 3) {
+            var r = (p - 0.8) / 0.2;
+            show(seg, starts[seg] + 14 + r * 5, 1 - r);
+            show(seg + 1, starts[seg + 1] - 5 + r * 5, r);
+          } else {
+            show(3, starts[3] + 14, 1);
+          }
+          barFill.style.width = Math.min(95, t / 16 * 100) + "%";
+        }
+        var anim = setInterval(frame, 90);
+        frame();
         var tries = 0;
         var iv = setInterval(function () {
           tries++;
           var out = document.getElementById("out");
-          var t = out ? out.textContent : "";
-          if (t.indexOf("jailbroken, uid 0") !== -1 && /(^|\n)\s*AG\s+done/.test(t)) {
-            clearInterval(iv);
+          var txt = out ? out.textContent : "";
+          if (txt.indexOf("jailbroken, uid 0") !== -1 && /(^|\n)\s*AG\s+done/.test(txt)) {
+            clearInterval(iv); clearInterval(anim); finished = true;
             setTimeout(function () {
-              document.getElementById("sukses").style.display = "block";
-            }, 1200);
-          } else if (tries > 300) {
-            clearInterval(iv);
-          }
+              hideAll();
+              show(3, 85, 1);
+              barFill.style.width = "100%";
+              siuu.style.display = "block";
+              sub.textContent = "GoldHEN Berhasil! Tekan tombol PS untuk keluar, lalu mulai main.";
+              sub.style.color = "#4ade80";
+            }, 900);
+          } else if (tries > 300) { clearInterval(iv); }
         }, 400);
       })();
     </script>
-    <script type="module">
-      import "./jb.js";
-    </script>
+    <script type="module">import "./jb.js";</script>
   </body>
 </html>

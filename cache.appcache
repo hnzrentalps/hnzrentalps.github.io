@@ -1,15 +1,19 @@
 CACHE MANIFEST
-# HNZ Rental PS host v2 -- gaya 1 layar proses (logo + garis loading emas
-# + layar berhasil centang hijau), dipilih Harry 15 Des 2026.
+# HNZ Rental PS host v3 -- animasi 4 gerakan siluet CR7, pose akhir
+# membelakangi RONALDO 7 + SIUUUUUU, dipilih Harry 15 Des 2026.
 # Format mengikuti make-manifest.sh upstream; manifest berubah =
 # PS4 mengambil versi baru. Buat ulang sesudah mengubah file.
-# 2026-12-15T02:38:00Z
+# 2026-12-15T03:17:00Z
 
 index.html #cc339640bec223c2fd1d4c0deb9b6f3f
 jb.html #208794fbe6916a74ea8952b0f47ec55b
 style.css #a9e3884a67e7dcbbc86cd09c612bff30
 launch.js #f46f3665fd5a0932a78161f4b05bf6d7
 logo.jpg #b0630d62b9938638239186dd04175b3d
+pose1.png
+pose2.png
+pose3.png
+pose4.png
 jb.js #b3e99d1dc5b6eee7f8a1a26a8d24a9a3
 core.js #ca9f4676176f50bd46320bc7fc815c16
 mem.js #71f700963b0fd2da1fd877122561a343
