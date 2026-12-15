@@ -15,23 +15,30 @@
       html,body { margin:0; padding:0; height:100%; overflow:hidden;
         background:#040818; color:#dce6f5; text-align:center;
         font:15px/1.45 "Segoe UI",system-ui,sans-serif; }
-      #logo { position:fixed; top:1%; left:50%; width:68%; max-width:1200px;
-        transform:translateX(-50%); }
-      #pitch { position:fixed; left:0; right:0; bottom:0; height:36%;
-        background:#040818; border-top:2px solid rgba(0,191,255,.55); }
+      #logo { position:fixed; top:50%; left:50%; width:100%; height:100%;
+        transform:translate(-50%,-50%); }
+      #pitch { position:fixed; left:0; right:0; bottom:0; height:38%;
+        background:linear-gradient(to bottom, rgba(4,8,24,0), rgba(4,8,24,.55)); }
       #ramBox { position:fixed; top:6px; left:0; right:0; overflow:hidden;
         white-space:nowrap; color:rgba(220,230,245,.55);
         font:10px/1.4 Consolas,monospace; }
       .pose { position:fixed; bottom:9%; height:34%; opacity:0;
-        filter:drop-shadow(0 0 14px rgba(245,176,0,.85)); }
+        filter:drop-shadow(0 0 3px #f5b000) drop-shadow(0 0 10px rgba(245,176,0,.95)) drop-shadow(0 0 22px rgba(245,176,0,.65)); }
       #flag { position:fixed; right:6%; bottom:9%; width:74px; height:150px; }
       #flagPole { position:absolute; left:0; bottom:0; width:4px; height:150px; background:#fff; }
       #flagCloth { position:absolute; left:4px; top:2px; width:66px; height:42px;
         background:repeating-conic-gradient(#fff 0% 25%, #111 0% 50%) 0 0/22px 21px;
         border:1px solid #888; }
-      #siuu { position:fixed; left:0; right:22%; bottom:16%; display:none;
-        color:#f5b000; font-size:84px; font-weight:900; letter-spacing:2px;
-        text-shadow:0 3px 0 #000,0 0 26px rgba(245,176,0,.8); }
+      #siuu { position:fixed; left:0; right:0; bottom:11%; display:none;
+        text-align:center; color:#f5b000; font-size:84px; font-weight:900;
+        letter-spacing:2px; text-shadow:0 3px 0 #000,0 0 26px rgba(245,176,0,.8);
+        transform-origin:50% 100%; }
+      #siuu.show { display:block; animation:siuuGrow 1.1s ease-out both; }
+      @keyframes siuuGrow {
+        0% { transform:scale(.15); opacity:0; }
+        60% { transform:scale(1.12); opacity:1; }
+        100% { transform:scale(1); opacity:1; }
+      }
       #bar { position:fixed; left:19%; right:19%; bottom:5.5%; height:16px;
         border:2px solid #00bfff; border-radius:9px; overflow:hidden;
         background:rgba(10,22,48,.85); }
@@ -120,7 +127,7 @@
               hideAll();
               show(3, 85, 1);
               barFill.style.width = "100%";
-              siuu.style.display = "block";
+              siuu.className = "show";
               sub.textContent = "GoldHEN Berhasil! Tekan tombol PS untuk keluar, lalu mulai main.";
               sub.style.color = "#4ade80";
             }, 900);
